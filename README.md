@@ -11,7 +11,7 @@ React + Vite 기반의 감성 데스크탑 컴패니언 게임 앱입니다.
   - 홈(출석 체크, streak, 코인)
   - 가챠(10연차, 확률/보장 로직)
   - 도감(수집률, 보유/미보유 표시)
-  - AI 다이어리(Claude API 연동)
+  - AI 다이어리(Groq API 연동)
   - 설정(뽀모도로 타이머, 알림)
   - QR 코드 생성/PNG 다운로드
 
@@ -40,7 +40,7 @@ npm run dev
 2. 아래 값 추가
 
 ```env
-VITE_ANTHROPIC_API_KEY=your_key_here
+VITE_GROQ_API_KEY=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
 ```
 
 `.env.example` 파일도 동일 키 이름으로 제공됩니다.
@@ -59,7 +59,7 @@ VITE_ANTHROPIC_API_KEY=your_key_here
 2. Framework Preset: `Vite`
 3. Build Command: `npm run build`
 4. Output Directory: `dist`
-5. 환경변수에 `VITE_ANTHROPIC_API_KEY` 등록
+5. 환경변수에 `VITE_GROQ_API_KEY` 등록
 6. 배포
 
 SPA 라우팅을 위해 `vercel.json`에 rewrite 설정이 포함되어 있습니다.

@@ -15,7 +15,7 @@ function clampText(value, max) {
   return value.length > max ? value.slice(0, max) : value
 }
 
-function parseClaudeJson(rawText) {
+function parseAIJson(rawText) {
   try {
     return JSON.parse(rawText)
   } catch {
@@ -31,38 +31,41 @@ function parseClaudeJson(rawText) {
 }
 
 async function requestDiaryResponse({ mood, todo }) {
-  const apiKey = import.meta.env.VITE_ANTHROPIC_API_KEY
+  const apiKey = import.meta.env.VITE_GROQ_API_KEY
   if (!apiKey) {
-    throw new Error('VITE_ANTHROPIC_API_KEY가 설정되지 않았어요.')
+    throw new Error('VITE_GROQ_API_KEY가 설정되지 않았어요.')
   }
 
-  const response = await fetch('https://api.anthropic.com/v1/messages', {
+  const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'x-api-key': apiKey,
-      'anthropic-version': '2023-06-01',
+      Authorization: `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: 'claude-sonnet-4-20250514',
-      max_tokens: 220,
-      system: SYSTEM_PROMPT,
+      model: 'llama3-8b-8192',
       messages: [
+        {
+          role: 'system',
+          content: SYSTEM_PROMPT,
+        },
         {
           role: 'user',
           content: `기분: ${mood}\n오늘 한 일: ${todo}`,
         },
       ],
+      temperature: 0.7,
+      max_tokens: 220,
     }),
   })
 
   const data = await response.json()
   if (!response.ok) {
-    throw new Error(data?.error?.message ?? 'Claude API 호출에 실패했어요.')
+    throw new Error(data?.error?.message ?? 'Groq API 호출에 실패했어요.')
   }
 
-  const text = data?.content?.[0]?.text ?? ''
-  const parsed = parseClaudeJson(text)
+  const text = data?.choices?.[0]?.message?.content ?? ''
+  const parsed = parseAIJson(text)
   if (!parsed?.summary || !parsed?.message) {
     throw new Error('AI 응답을 JSON으로 읽지 못했어요.')
   }
