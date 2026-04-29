@@ -6,18 +6,14 @@ const initialGameState = {
   user: {
     id: null,
     nickname: '플레이어',
+    honorific: '님',
+    birthday: null,
+    characterId: null,
+    characterName: '',
+    onboarded: false,
     level: 1,
     exp: 0,
     gold: 0,
-  },
-  stats: {
-    hp: 100,
-    stamina: 100,
-    mood: 50,
-    intelligence: 1,
-    charm: 1,
-    streak: 0,
-    lastCheckInDate: null,
   },
   inventory: {
     items: [],
@@ -46,20 +42,20 @@ const initialGameState = {
 }
 
 function loadStoredState() {
-  if (typeof window === 'undefined') {
-    return initialGameState
-  }
+  if (typeof window === 'undefined') return initialGameState
 
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY)
-    if (!raw) {
-      return initialGameState
-    }
+    if (!raw) return initialGameState
 
     const parsed = JSON.parse(raw)
     return {
       ...initialGameState,
       ...parsed,
+      user: {
+        ...initialGameState.user,
+        ...parsed.user,   // ← user를 깊은 병합으로 교체
+      },
     }
   } catch {
     return initialGameState
