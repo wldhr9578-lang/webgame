@@ -40,7 +40,7 @@ npm run dev
 2. 아래 값 추가
 
 ```env
-VITE_GROQ_API_KEY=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
+VITE_GROQ_API_KEY=your_groq_api_key_here
 ```
 
 `.env.example` 파일도 동일 키 이름으로 제공됩니다.
